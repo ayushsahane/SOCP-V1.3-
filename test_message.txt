@@ -1,0 +1,14 @@
+Hello! This is a test file for SOCP file transfer.
+
+Testing encrypted file transfer between users on different servers.
+
+Features tested:
+- File chunking
+- RSA encryption of chunks
+- SHA-256 hash verification
+- Cross-server file transfer
+
+If you can read this, the file transfer worked successfully!
+
+Best regards,
+SOCP Group 34 

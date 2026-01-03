@@ -1,0 +1,62 @@
+# Protocol constants
+import enum
+
+# Protocol version
+PROTOCOL_VERSION = "1.3"
+
+# Timeouts (in seconds)
+HEARTBEAT_INTERVAL = 15
+CONNECTION_TIMEOUT = 45
+
+# Cryptography
+RSA_KEY_SIZE = 4096
+RSA_PUBLIC_EXPONENT = 65537
+
+# Message types
+class MessageType(enum.Enum):
+    # Server-to-Server messages
+    SERVER_HELLO_JOIN = "SERVER_HELLO_JOIN"
+    SERVER_WELCOME = "SERVER_WELCOME"
+    SERVER_ANNOUNCE = "SERVER_ANNOUNCE"
+    USER_ADVERTISE = "USER_ADVERTISE"
+    USER_REMOVE = "USER_REMOVE"
+    SERVER_DELIVER = "SERVER_DELIVER"
+    HEARTBEAT = "HEARTBEAT"
+    
+    # User-to-Server messages
+    USER_HELLO = "USER_HELLO"
+    MSG_DIRECT = "MSG_DIRECT"
+    MSG_PUBLIC_CHANNEL = "MSG_PUBLIC_CHANNEL"
+    PUBLIC_CHANNEL_ADD = "PUBLIC_CHANNEL_ADD"
+    PUBLIC_CHANNEL_UPDATED = "PUBLIC_CHANNEL_UPDATED"
+    PUBLIC_CHANNEL_KEY_SHARE = "PUBLIC_CHANNEL_KEY_SHARE"
+    FILE_START = "FILE_START"
+    FILE_CHUNK = "FILE_CHUNK"
+    FILE_END = "FILE_END"
+    USER_LIST_REQUEST = "USER_LIST_REQUEST"
+    USER_LIST_RESPONSE = "USER_LIST_RESPONSE"
+    
+    # Key exchange messages
+    KEY_ANNOUNCE = "KEY_ANNOUNCE"
+    KEY_REQUEST = "KEY_REQUEST"
+    KEY_RESPONSE = "KEY_RESPONSE"
+    
+    # Server-to-User messages
+    USER_DELIVER = "USER_DELIVER"
+    
+    # Control messages
+    ACK = "ACK"
+    ERROR = "ERROR"
+    CTRL_CLOSE = "CTRL_CLOSE"
+
+# Error codes
+class ErrorCode(enum.Enum):
+    USER_NOT_FOUND = "USER_NOT_FOUND"
+    INVALID_SIG = "INVALID_SIG"
+    BAD_KEY = "BAD_KEY"
+    TIMEOUT = "TIMEOUT"
+    UNKNOWN_TYPE = "UNKNOWN_TYPE"
+    NAME_IN_USE = "NAME_IN_USE"
+
+# Database settings
+DB_NAME = "socp_server.db"
